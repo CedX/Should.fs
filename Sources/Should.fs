@@ -104,14 +104,14 @@ module Should =
     with ex ->
       Assert.IsNotInstanceOfType<'T> ex
 
-  /// Tests whether the specified string begins with the given prefix.
-  let startWith (expectedPrefix: string) (value: string) =
-    Assert.StartsWith(expectedPrefix, value)
-
   /// Tests whether the specified action throws an exception of the expected type.
-  let throw<'T> (action: unit -> unit) =
+  let raise<'T> (action: unit -> unit) =
     try
       action()
       Assert.Fail "The specified action did not throw any exception."
     with ex ->
       Assert.IsInstanceOfType<'T> ex |> ignore<'T>
+
+  /// Tests whether the specified string begins with the given prefix.
+  let startWith (expectedPrefix: string) (value: string) =
+    Assert.StartsWith(expectedPrefix, value)
