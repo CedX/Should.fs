@@ -97,7 +97,7 @@ module Should =
     Assert.DoesNotMatchRegex(pattern, value)
 
   /// Tests whether the specified action does not throw an exception of the expected type.
-  let notThrow<'T> (action: unit -> unit) =
+  let notRaise<'T> (action: unit -> unit) =
     try
       action()
       Assert.IsTrue true
