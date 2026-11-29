@@ -104,6 +104,12 @@ module AsyncShould =
   }
 
   /// Tests whether the specified string matches the given regular expression.
+  let matchPattern (pattern: string) (value: Async<string>) = async {
+    let! value = value
+    return value |> Should.matchPattern pattern
+  }
+
+  /// Tests whether the specified string matches the given regular expression.
   let matchRegex (pattern: Regex) (value: Async<string>) = async {
     let! value = value
     return value |> Should.matchRegex pattern
@@ -131,6 +137,12 @@ module AsyncShould =
   let notContainString (substring: string) (value: Async<string>) = async {
     let! value = value
     return value |> Should.notContainString substring
+  }
+
+  /// Tests whether the specified string does not match the given regular expression.
+  let notMatchPattern (pattern: string) (value: Async<string>) = async {
+    let! value = value
+    return value |> Should.notMatchPattern pattern
   }
 
   /// Tests whether the specified string does not match the given regular expression.

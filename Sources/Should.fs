@@ -73,6 +73,10 @@ module Should =
     Assert.EndsWith(expectedSuffix, value)
 
   /// Tests whether the specified string matches the given regular expression.
+  let matchPattern (pattern: string) (value: string) =
+    Assert.MatchesRegex(pattern, value)
+
+  /// Tests whether the specified string matches the given regular expression.
   let matchRegex (pattern: Regex) (value: string) =
     Assert.MatchesRegex(pattern, value)
 
@@ -91,6 +95,10 @@ module Should =
   /// Tests whether the specified string does not contain the given substring.
   let notContainString (substring: string) (value: string) =
     Assert.DoesNotContain(substring, value)
+
+  /// Tests whether the specified string does not match the given regular expression.
+  let notMatchPattern (pattern: string) (value: string) =
+    Assert.DoesNotMatchRegex(pattern, value)
 
   /// Tests whether the specified string does not match the given regular expression.
   let notMatchRegex (pattern: Regex) (value: string) =

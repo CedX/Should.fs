@@ -1,6 +1,7 @@
 # Changelog
 
 ## Version [2027.1.0](https://github.com/CedX/Should.fs/compare/v2026.12.0...v2027.1.0)
+- Added the `matchPattern` and `notMatchPattern` functions.
 - Renamed the `notThrow` function to `notRaise`.
 - Renamed the `throw` function to `raise`.
 
